@@ -1,16 +1,17 @@
 class Collectible {
-  constructor({x, y, value, id}) {
-
+  constructor({
+    x = 150,
+    y = 150,
+    value = 1,
+    id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+  } = {}) {
+    this.id = id;
+    this.value = value;
+    this.x = x;
+    this.y = y;
+    this.width = 20;
+    this.height = 20;
   }
-
 }
-
-/*
-  Note: Attempt to export this for use
-  in server.js
-*/
-try {
-  module.exports = Collectible;
-} catch(e) {}
 
 export default Collectible;
