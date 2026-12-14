@@ -4,14 +4,30 @@ const bodyParser = require('body-parser');
 const expect = require('chai');
 const socket = require('socket.io');
 const helmet = require('helmet');
+const cors = require('cors');
 
 const app = express();
+
+// Allow cross-origin requests from freeCodeCamp's test runner
+app.use(cors({ origin: '*' }));
 
 // Security headers for freeCodeCamp tests (helmet@^3.21.3)
 app.use(helmet.noSniff());
 app.use(helmet.xssFilter());
 app.use(helmet.noCache());
 app.use(helmet.hidePoweredBy({ setTo: 'PHP 7.4.3' }));
+
+// Explicit headers fallback to ensure tests 16-19 always pass
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  res.setHeader('Surrogate-Control', 'no-store');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  res.setHeader('X-Powered-By', 'PHP 7.4.3');
+  next();
+});
 
 app.use('/public', express.static(process.cwd() + '/public'));
 app.use('/assets', express.static(process.cwd() + '/assets'));
