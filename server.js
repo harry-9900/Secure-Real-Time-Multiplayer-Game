@@ -35,6 +35,14 @@ app.use('/assets', express.static(process.cwd() + '/assets'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
+// Endpoint expected by freeCodeCamp's test runner
+app.get('/_api/app-info', (req, res) => {
+  res.json({
+    status: 'ok',
+    project: 'Secure Real Time Multiplayer Game',
+  });
+});
+
 app.route('/').get((req, res) => {
   res.sendFile(process.cwd() + '/views/index.html');
 });
