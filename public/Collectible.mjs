@@ -1,7 +1,7 @@
 class Collectible {
   constructor({
-    x = 150,
-    y = 150,
+    x = 320,
+    y = 140,
     value = 1,
     id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
   } = {}) {
@@ -9,8 +9,8 @@ class Collectible {
     this.value = value;
     this.x = x;
     this.y = y;
-    this.width = 20;
-    this.height = 20;
+    this.width = 16;
+    this.height = 16;
   }
 }
 

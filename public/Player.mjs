@@ -1,11 +1,16 @@
 class Player {
-  constructor({ x = 100, y = 100, score = 0, id = Date.now().toString() } = {}) {
+  constructor({
+    x = 100,
+    y = 100,
+    score = 0,
+    id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+  } = {}) {
     this.id = id;
     this.score = score;
     this.x = x;
     this.y = y;
-    this.width = 30;
-    this.height = 30;
+    this.width = 28;
+    this.height = 28;
   }
 
   movePlayer(dir, amount) {
@@ -34,8 +39,8 @@ class Player {
       return false;
     }
 
-    const itemWidth = item.width || 20;
-    const itemHeight = item.height || 20;
+    const itemWidth = item.width || 16;
+    const itemHeight = item.height || 16;
 
     return (
       this.x < item.x + itemWidth &&
